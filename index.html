@@ -196,6 +196,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .ai-status-msg {
       font-size: 0.78rem;
@@ -390,7 +391,7 @@
       <button id="quickAddBtn" class="ai-btn" onclick="handleQuickAiAdd()">✨ Add</button>
     </div>
     <div class="quick-add-hint">
-      <span>💡 撳 iPhone 鍵盤右下角 🎤 聽寫，AI 會自動分類加入</span>
+      <span>💡 撳 iPhone 鍵盤右下角 🎤 用廣東話／中英文講都得，AI 會自動轉做英文並分類加入（方便姐姐執喼）</span>
       <span id="quickAddStatus" class="ai-status-msg"></span>
     </div>
   </div>
@@ -407,14 +408,14 @@
         <input type="text" id="inputItemName" required placeholder="e.g. Passports" />
       </label>
       <label>Bag / Suitcase Tag (Optional)
-        <input type="text" id="inputItemBag" placeholder="e.g. 紅色大喼 / Hand-carry" />
+        <input type="text" id="inputItemBag" placeholder="e.g. Red Large Suitcase / Hand-carry" />
       </label>
       <label>Category
         <select id="inputCategory"></select>
       </label>
       <div class="dialog-actions">
         <button type="button" onclick="closeDialog('itemModal')">Cancel</button>
-        <button type="submit" class="primary">Save</button>
+        <button type="submit" id="itemSaveBtn" class="primary">Save</button>
       </div>
     </form>
   </dialog>
@@ -426,7 +427,7 @@
     </div>
     <div class="dialog-body">
       <div class="note-box">
-        輸入行程資料，再喺最底文字框用 <strong>iPhone 鍵盤 🎤 聽寫</strong>講出你已經諗好要帶嘅嘢，AI 會幫你合併分類並補齊遺漏必備品。
+        輸入行程資料，再喺最底文字框用 <strong>iPhone 鍵盤 🎤 聽寫</strong>講出你已經諗好要帶嘅嘢，AI 會幫你自動轉做英文、分類並補齊遺漏必備品。
       </div>
       <label>1. 目的地與日數 (Destination & Days)
         <input type="text" id="aiDest" placeholder="例如：Seoul 首爾，7日6夜 (Dec 12–18)" />
@@ -467,7 +468,7 @@
 
       <div id="luggageOptions">
         <label>分箱 / 行李名稱（選填，將自動標記落物品）
-          <input type="text" id="scanBagName" placeholder="例如：紅色大喼、銀色中喼、Hand-carry" />
+          <input type="text" id="scanBagName" placeholder="例如：Red Large Suitcase / Silver Suitcase / Hand-carry" />
         </label>
       </div>
 
@@ -504,10 +505,10 @@
         <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." />
       </label>
       <label>Gemini Model ID
-        <input type="text" id="inputGeminiModel" placeholder="gemini-2.5-flash" />
+        <input type="text" id="inputGeminiModel" placeholder="gemini-3.5-flash-lite" />
       </label>
       <p style="font-size: 0.78rem; color: var(--text-muted);">
-        建議預設使用 <code>gemini-2.5-flash</code>（支援睇圖、廣東話及高速 JSON 輸出，極省額度）。
+        建議預設使用 <code>gemini-3.5-flash-lite</code>（最新輕量高速模型，支援睇圖、廣東話聽寫並自動輸出英文，極省額度）。
       </p>
     </div>
     <div class="dialog-actions">
@@ -555,11 +556,10 @@
   <script>
     // ==========================================
     // ☁️ FIREBASE CLOUD SYNC CONFIGURATION
-    // 如果你原本有填 URL，記得貼返落呢度：
     // ==========================================
     const FIREBASE_DB_URL = "https://family-holiday-packing-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
-    const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+    const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
     const DEFAULT_DATA = {
       categories: [
@@ -610,15 +610,29 @@
           ]
         },
         {
-          id: "kids",
-          name: "👦 Teo & 👧 Ellie",
+          id: "teo",
+          name: "👦 Teo",
           items: [
-            { id: "k1", name: "Teo Clothes & Underwear", packed: false, packedBy: null },
-            { id: "k2", name: "Ellie Outfits & Essentials", packed: false, packedBy: null },
-            { id: "k3", name: "Kids Toothbrushes & Paste", packed: false, packedBy: null },
-            { id: "k4", name: "Water Bottles & Snack Cups", packed: false, packedBy: null },
-            { id: "k5", name: "Favorite Travel Toys", packed: false, packedBy: null },
-            { id: "k6", name: "Airplane Pillows & Blankets", packed: false, packedBy: null }
+            { id: "t1", name: "Teo Tops, Pants & Underwear", packed: false, packedBy: null },
+            { id: "t2", name: "Teo Swim Pants & Pool Sandals", packed: false, packedBy: null },
+            { id: "t3", name: "Teo Anti-Slip Socks", packed: false, packedBy: null },
+            { id: "t4", name: "Teo Toothbrush & Paste", packed: false, packedBy: null },
+            { id: "t5", name: "Teo Water Bottle & Snacks", packed: false, packedBy: null },
+            { id: "t6", name: "Teo Favorite Travel Toys", packed: false, packedBy: null }
+          ]
+        },
+        {
+          id: "ellie",
+          name: "👧 Ellie",
+          items: [
+            { id: "el1", name: "Ellie Outfit Sets", packed: false, packedBy: null },
+            { id: "el2", name: "Ellie Sleeping Bag & Pillow", packed: false, packedBy: null },
+            { id: "el3", name: "Ellie Bath Towels", packed: false, packedBy: null },
+            { id: "el4", name: "Ellie Swimsuit & Swim Diaper", packed: false, packedBy: null },
+            { id: "el5", name: "Ellie Anti-Slip Socks", packed: false, packedBy: null },
+            { id: "el6", name: "Ellie Toothbrush & Paste", packed: false, packedBy: null },
+            { id: "el7", name: "Ellie Water Bottle & Feeding Set", packed: false, packedBy: null },
+            { id: "el8", name: "Ellie Rice Puffs & Snack Boxes", packed: false, packedBy: null }
           ]
         },
         {
@@ -643,6 +657,7 @@
     let checklistRef = null;
     let currentScanTab = "luggage";
     let pendingImageBase64 = null;
+    let resolvedScanBagName = "";
     let lastReceiptText = "";
 
     function escapeHtml(str) {
@@ -654,8 +669,67 @@
         .replace(/'/g, "&#39;");
     }
 
+    function splitLegacyKidsItems(items) {
+      const teoItems = [];
+      const ellieItems = [];
+      (items || []).forEach(item => {
+        const name = String(item.name || "");
+        const lower = name.trim().toLowerCase();
+        if (lower === "kids anti-slip socks") {
+          teoItems.push({ ...item, id: item.id + "_teo", name: "Teo anti-slip socks" });
+          ellieItems.push({ ...item, id: item.id + "_ellie", name: "Ellie anti-slip socks" });
+        } else if (lower === "kids toothbrushes & paste") {
+          teoItems.push({ ...item, id: item.id + "_teo", name: "Teo Toothbrush & Paste" });
+          ellieItems.push({ ...item, id: item.id + "_ellie", name: "Ellie Toothbrush & Paste" });
+        } else if (/\bteo\b/i.test(name)) {
+          teoItems.push(item);
+        } else {
+          ellieItems.push(item);
+        }
+      });
+      return { teoItems, ellieItems };
+    }
+
     function normalizeData(data) {
       if (!data || !Array.isArray(data.categories)) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+      const hasLegacyKids = data.categories.some(
+        cat => cat.id === "kids" || (cat.name && cat.name.includes("Teo") && cat.name.includes("Ellie"))
+      );
+      if (hasLegacyKids) {
+        let teoCat = data.categories.find(c => c.id === "teo");
+        let ellieCat = data.categories.find(c => c.id === "ellie");
+        const nextCategories = [];
+
+        data.categories.forEach(cat => {
+          const isLegacyKids = cat.id === "kids" || (cat.name && cat.name.includes("Teo") && cat.name.includes("Ellie"));
+          if (isLegacyKids) {
+            const { teoItems, ellieItems } = splitLegacyKidsItems(cat.items);
+            if (!teoCat) {
+              teoCat = { id: "teo", name: "👦 Teo", items: [] };
+              nextCategories.push(teoCat);
+            }
+            if (!ellieCat) {
+              ellieCat = { id: "ellie", name: "👧 Ellie", items: [] };
+              nextCategories.push(ellieCat);
+            }
+            teoItems.forEach(it => {
+              if (!teoCat.items.some(existing => String(existing.name || "").toLowerCase() === String(it.name || "").toLowerCase())) {
+                teoCat.items.push(it);
+              }
+            });
+            ellieItems.forEach(it => {
+              if (!ellieCat.items.some(existing => String(existing.name || "").toLowerCase() === String(it.name || "").toLowerCase())) {
+                ellieCat.items.push(it);
+              }
+            });
+          } else {
+            nextCategories.push(cat);
+          }
+        });
+        data.categories = nextCategories;
+      }
+
       data.categories.forEach(cat => {
         if (!Array.isArray(cat.items)) cat.items = [];
         cat.items.forEach(item => {
@@ -739,9 +813,13 @@
     // ✨ GEMINI AI CORE HELPER
     // ==========================================
     function getGeminiConfig() {
+      const savedModel = (localStorage.getItem("family_packing_gemini_model") || "").trim();
+      if (savedModel === "gemini-2.5-flash") {
+        localStorage.removeItem("family_packing_gemini_model");
+      }
       return {
         apiKey: (localStorage.getItem("family_packing_gemini_key") || "").trim(),
-        model: (localStorage.getItem("family_packing_gemini_model") || DEFAULT_GEMINI_MODEL).trim()
+        model: (savedModel && savedModel !== "gemini-2.5-flash") ? savedModel : DEFAULT_GEMINI_MODEL
       };
     }
 
@@ -791,8 +869,7 @@
         body: JSON.stringify({
           contents: [{ parts }],
           generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.3
+            responseMimeType: "application/json"
           }
         })
       });
@@ -819,7 +896,7 @@
 
       btn.disabled = true;
       btn.textContent = "⏳...";
-      statusEl.textContent = "AI 分類中...";
+      statusEl.textContent = "AI 翻譯成英文並分類中...";
 
       try {
         const existingCats = appData.categories.map(c => ({
@@ -829,21 +906,22 @@
         }));
 
         const prompt = `You are a family holiday packing assistant.
-The user wants to add these items (possibly dictated in Cantonese/Chinese/English):
+The user wants to add these items (possibly dictated or typed in Cantonese, Chinese, English, or mixed languages):
 "${userText}"
 
 Existing checklist categories and items:
 ${JSON.stringify(existingCats)}
 
 Instructions:
-1. Split the user's input into clear, concise individual packing items (keep Traditional Chinese or English matching the user's phrasing, concise and practical).
-2. Assign each item to the best matching existing categoryId. Only create a new category name (with emoji) if none fits.
-3. Skip items that are exact duplicates of existingItems in that category.
+1. Split the user's input (which may be in Cantonese, Traditional/Simplified Chinese, English, or mixed languages) into clear, concise individual packing items.
+2. Translate and output EVERY item "name" (and "newCategoryName" if needed) strictly in natural, simple, clear ENGLISH so an English-speaking domestic helper can easily understand and pack them. NEVER output Chinese characters in item names or category names.
+3. Assign each item to the best matching existing categoryId (note: Teo's items go to "teo" and Ellie's items go to "ellie"). Only create a new category name (with emoji + English name) if none fits.
+4. Skip items that are exact duplicates of existingItems in that category.
 
 Return strictly JSON:
 {
   "additions": [
-    { "categoryId": "existing_id_or_new", "newCategoryName": "only if categoryId is new", "name": "Item Name" }
+    { "categoryId": "existing_id_or_new", "newCategoryName": "only if categoryId is new", "name": "English Item Name" }
   ]
 }`;
 
@@ -874,7 +952,7 @@ Return strictly JSON:
         if (addedCount > 0) {
           saveData();
           inputEl.value = "";
-          statusEl.textContent = `✅ 已自動分類加入 ${addedCount} 項`;
+          statusEl.textContent = `✅ 已自動轉成英文並加入 ${addedCount} 項`;
         } else {
           statusEl.textContent = "清單入面已經有呢啲物品啦";
         }
@@ -910,7 +988,7 @@ Return strictly JSON:
 
       btn.disabled = true;
       btn.textContent = "⏳ AI 生成中...";
-      statusEl.textContent = "正在分析行程、天氣同你口講嘅物品...";
+      statusEl.textContent = "正在分析行程、天氣並轉換為英文清單...";
 
       try {
         const existingSummary = appData.categories.map(c => ({
@@ -930,18 +1008,18 @@ Current Checklist Categories (reuse these IDs where appropriate):
 ${JSON.stringify(existingSummary)}
 
 Instructions:
-1. Include EVERY item mentioned in the user's voice/must-bring notes, placed in the right category.
+1. Include EVERY item mentioned in the user's voice/must-bring notes, placed in the right category (put Teo's items in "teo" and Ellie's items in "ellie").
 2. Add essential missing items tailored to the destination, weather, and travelers' ages (e.g., winter gear, toddler essentials, power adapters, meds).
-3. Keep item names concise and practical (can use clear English or Traditional Chinese as natural). Avoid duplicates.
-4. Mode is "${mode}". If mode is "merge", ONLY output NEW items to add (do not repeat items already in Current Checklist). If mode is "replace", output a complete fresh checklist.
+3. Output ALL item names and category names strictly in clear, simple, practical ENGLISH regardless of what language (Cantonese, Chinese, English, etc.) the user typed or dictated, because an English-speaking helper will pack from this checklist. NEVER output Chinese characters in item names or category names. Avoid duplicates.
+4. Mode is "${mode}". If mode is "merge", ONLY output NEW items to add (do not repeat items already in Current Checklist). If mode is "replace", output a complete fresh checklist in English.
 
 Return strictly JSON:
 {
   "categories": [
     {
       "id": "existing_id_or_slug",
-      "name": "Emoji Category Name",
-      "items": ["Item 1", "Item 2"]
+      "name": "Emoji English Category Name",
+      "items": ["English Item 1", "English Item 2"]
     }
   ]
 }`;
@@ -989,7 +1067,7 @@ Return strictly JSON:
               }
             });
           });
-          statusEl.textContent = `✅ 已成功合併 ${totalAdded} 項新物品！`;
+          statusEl.textContent = `✅ 已成功合併 ${totalAdded} 項新英文物品！`;
         }
 
         saveData();
@@ -1071,10 +1149,13 @@ Return strictly JSON:
           appData.categories.forEach(c => {
             c.items.forEach(i => checklistFlat.push({ catId: c.id, itemId: i.id, name: i.name, packed: i.packed }));
           });
+          const rawBagName = document.getElementById("scanBagName").value.trim();
+          const needsBagTranslation = /[\u4e00-\u9fff]/.test(rawBagName);
 
           const prompt = `Inspect this photo of items being packed for travel.
 Compare what you see in the photo against this existing checklist:
 ${JSON.stringify(checklistFlat)}
+${needsBagTranslation ? `\nAlso translate this bag/suitcase name into clear English as "bagNameEnglish": "${rawBagName}"` : ""}
 
 Return strictly JSON:
 {
@@ -1082,14 +1163,14 @@ Return strictly JSON:
     { "catId": "...", "itemId": "...", "name": "Matched checklist item name" }
   ],
   "unlisted": [
-    { "name": "Visible travel item NOT in checklist" }
-  ]
+    { "name": "Visible travel item NOT in checklist (in clear English)" }
+  ]${needsBagTranslation ? ',\n  "bagNameEnglish": "English translation of bag name"' : ""}
 }`;
 
           const data = await callGeminiJSON(prompt, pendingImageBase64);
           const matched = Array.isArray(data.matched) ? data.matched : [];
           const unlisted = Array.isArray(data.unlisted) ? data.unlisted : [];
-          const bagName = document.getElementById("scanBagName").value.trim();
+          resolvedScanBagName = (needsBagTranslation && data.bagNameEnglish) ? data.bagNameEnglish.trim() : rawBagName;
 
           let html = `<h4>✅ 辨識到清單內物品（${matched.length} 項）</h4>`;
           if (matched.length === 0) {
@@ -1102,12 +1183,12 @@ Return strictly JSON:
                   <span>${escapeHtml(m.name)}</span>
                 </label>`;
             });
-            html += `<button type="button" class="primary" style="margin-top:8px; width:100%;" onclick="applyLuggageScan()">✅ 一鍵打剔${bagName ? `並標記「${escapeHtml(bagName)}」` : ""}</button>`;
+            html += `<button type="button" class="primary" style="margin-top:8px; width:100%;" onclick="applyLuggageScan()">✅ 一鍵打剔${resolvedScanBagName ? `並標記「${escapeHtml(resolvedScanBagName)}」` : ""}</button>`;
           }
 
           if (unlisted.length > 0) {
             html += `<h4 style="margin-top:12px;">🆕 相片內額外物品（${unlisted.length} 項）</h4>`;
-            html += `<p style="font-size:0.8rem; color:var(--text-muted);">${unlisted.map(u => escapeHtml(u.name)).join("、")}</p>`;
+            html += `<p style="font-size:0.8rem; color:var(--text-muted);">${unlisted.map(u => escapeHtml(u.name)).join(", ")}</p>`;
           }
 
           resultBox.innerHTML = html;
@@ -1174,7 +1255,7 @@ Return strictly JSON:
     }
 
     function applyLuggageScan() {
-      const bagName = document.getElementById("scanBagName").value.trim();
+      const bagName = resolvedScanBagName || document.getElementById("scanBagName").value.trim();
       const checkboxes = document.querySelectorAll(".scan-match-cb:checked");
       let count = 0;
 
@@ -1396,12 +1477,33 @@ Return strictly JSON:
       });
     }
 
-    function saveItem(e) {
+    async function saveItem(e) {
       e.preventDefault();
-      const name = document.getElementById("inputItemName").value.trim();
-      const bag = document.getElementById("inputItemBag").value.trim();
+      let name = document.getElementById("inputItemName").value.trim();
+      let bag = document.getElementById("inputItemBag").value.trim();
       const targetCatId = document.getElementById("inputCategory").value;
       if (!name) return;
+
+      const hasChinese = /[\u4e00-\u9fff]/.test(name) || /[\u4e00-\u9fff]/.test(bag);
+      if (hasChinese && getGeminiConfig().apiKey) {
+        const submitBtn = document.getElementById("itemSaveBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving...";
+        try {
+          const translatePrompt = `Translate the following packing checklist item name (and optional bag tag) into concise, clear, natural ENGLISH for an English-speaking domestic helper.
+Input: ${JSON.stringify({ name, bag })}
+Return strictly JSON:
+{ "name": "English item name", "bag": "English bag tag or empty string" }`;
+          const translated = await callGeminiJSON(translatePrompt);
+          if (translated && translated.name) name = String(translated.name).trim();
+          if (bag && translated && translated.bag) bag = String(translated.bag).trim();
+        } catch (err) {
+          console.warn("Translation fallback:", err);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Save";
+        }
+      }
 
       if (editingItemId) {
         const oldCat = appData.categories.find(c => c.id === editingItemId.catId);
