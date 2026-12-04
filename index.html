@@ -13,6 +13,8 @@
     :root {
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
+      --ai-purple: #7c3aed;
+      --ai-purple-dark: #6d28d9;
       --bg: #f8fafc;
       --surface: #ffffff;
       --border: #e2e8f0;
@@ -48,7 +50,7 @@
       padding: 18px;
       border-radius: var(--radius);
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .header-top {
       display: flex;
@@ -73,22 +75,9 @@
       cursor: pointer;
       border: 1px solid var(--border);
     }
-    .sync-badge.online {
-      background: #f0fdf4;
-      color: #15803d;
-      border-color: #bbf7d0;
-    }
-    .sync-badge.offline {
-      background: #fefce8;
-      color: #854d0e;
-      border-color: #fef08a;
-    }
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .sync-badge.online { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .sync-badge.offline { background: #fefce8; color: #854d0e; border-color: #fef08a; }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
     /* Active Packer Selector */
     .packer-selector-container {
@@ -105,10 +94,7 @@
       margin-bottom: 6px;
       display: block;
     }
-    .packer-pills {
-      display: flex;
-      gap: 8px;
-    }
+    .packer-pills { display: flex; gap: 8px; }
     .packer-pill {
       flex: 1;
       padding: 8px 10px;
@@ -124,22 +110,16 @@
     }
     .packer-pill:hover { background: #f8fafc; }
     .packer-pill.active[data-packer="Sharon"] {
-      background: var(--sharon-bg);
-      color: var(--sharon-color);
-      border-color: var(--sharon-border);
-      box-shadow: 0 0 0 1px var(--sharon-color);
+      background: var(--sharon-bg); color: var(--sharon-color);
+      border-color: var(--sharon-border); box-shadow: 0 0 0 1px var(--sharon-color);
     }
     .packer-pill.active[data-packer="Justen"] {
-      background: var(--justen-bg);
-      color: var(--justen-color);
-      border-color: var(--justen-border);
-      box-shadow: 0 0 0 1px var(--justen-color);
+      background: var(--justen-bg); color: var(--justen-color);
+      border-color: var(--justen-border); box-shadow: 0 0 0 1px var(--justen-color);
     }
     .packer-pill.active[data-packer="Ailyn"] {
-      background: var(--ailyn-bg);
-      color: var(--ailyn-color);
-      border-color: var(--ailyn-border);
-      box-shadow: 0 0 0 1px var(--ailyn-color);
+      background: var(--ailyn-bg); color: var(--ailyn-color);
+      border-color: var(--ailyn-border); box-shadow: 0 0 0 1px var(--ailyn-color);
     }
 
     .progress-bar-bg {
@@ -156,11 +136,12 @@
       transition: width 0.3s ease;
     }
     .stats-text { font-size: 0.85rem; color: var(--text-muted); }
+
     .toolbar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     button {
       appearance: none;
@@ -174,21 +155,54 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: background 0.15s;
     }
     button:hover { background: #f1f5f9; }
-    button.primary {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.primary { background: var(--primary); color: white; border-color: var(--primary); }
     button.primary:hover { background: var(--primary-dark); }
-    button.active {
-      background: #dbeafe;
-      color: var(--primary);
-      border-color: #bfdbfe;
+    button.ai-btn { background: var(--ai-purple); color: white; border-color: var(--ai-purple); }
+    button.ai-btn:hover { background: var(--ai-purple-dark); }
+    button.active { background: #dbeafe; color: var(--primary); border-color: #bfdbfe; }
+
+    /* Quick Voice/Text AI Append Bar */
+    .quick-add-card {
+      background: var(--surface);
+      border: 1.5px solid #ddd6fe;
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(124, 58, 237, 0.06);
     }
+    .quick-add-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .quick-add-row input {
+      flex: 1;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+    .quick-add-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ai-status-msg {
+      font-size: 0.78rem;
+      color: var(--ai-purple);
+      font-weight: 600;
+    }
+
     .category-card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -217,30 +231,13 @@
       transition: background 0.15s;
     }
     .item-row:hover { background: #f1f5f9; }
-    .item-row.completed {
-      background: #f0fdf4;
-      border-color: #dcfce7;
-    }
-    .item-row.completed .item-name {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      cursor: pointer;
-    }
-    input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-      accent-color: var(--success);
-    }
+    .item-row.completed { background: #f0fdf4; border-color: #dcfce7; }
+    .item-row.completed .item-name { text-decoration: line-through; color: var(--text-muted); }
+    .item-left { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; }
+    input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--success); }
     .item-details { display: flex; flex-direction: column; }
     .item-name { font-size: 0.92rem; font-weight: 500; }
-    .item-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
     .packed-by-tag {
       display: inline-block;
       padding: 1px 6px;
@@ -251,6 +248,15 @@
     .packed-by-tag.sharon { background: var(--sharon-bg); color: var(--sharon-color); }
     .packed-by-tag.justen { background: var(--justen-bg); color: var(--justen-color); }
     .packed-by-tag.ailyn { background: var(--ailyn-bg); color: var(--ailyn-color); }
+    .bag-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #ede9fe;
+      color: #5b21b6;
+    }
 
     .item-actions { display: flex; align-items: center; gap: 6px; }
     .edit-controls { display: none; }
@@ -258,29 +264,78 @@
     .btn-icon { padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; }
     .btn-danger { color: var(--danger); border-color: #fecaca; }
     .btn-danger:hover { background: #fee2e2; }
+
     dialog {
       margin: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      max-width: 460px;
-      width: 90%;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      max-width: 500px;
+      width: 92%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
       background: var(--surface);
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
-    .dialog-header { margin-bottom: 12px; }
-    .dialog-title { font-size: 1.05rem; font-weight: 600; }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+    .dialog-header { margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .dialog-title { font-size: 1.05rem; font-weight: 700; }
     .dialog-body { margin-bottom: 16px; font-size: 0.9rem; }
-    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    textarea, input[type="text"], select {
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: #334155; }
+    textarea, input[type="text"], input[type="password"], select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.9rem;
       font-family: inherit;
       margin-top: 4px;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+    .tab-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn { flex: 1; padding: 8px; font-weight: 600; }
+    .tab-btn.active { background: #ede9fe; color: var(--ai-purple); border-color: #c4b5fd; }
+    .scan-preview {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: none;
+    }
+    .ai-result-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+    .ai-result-box h4 { font-size: 0.88rem; margin-bottom: 6px; color: #0f172a; }
+    .scan-match-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      font-weight: 400;
+    }
+    .receipt-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.82rem; }
+    .receipt-table th, .receipt-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 4px;
+      text-align: left;
+    }
+    .receipt-table td:last-child, .receipt-table th:last-child { text-align: right; }
+    .note-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      color: #4c1d95;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       margin-bottom: 12px;
     }
   </style>
@@ -312,12 +367,32 @@
   </header>
 
   <div class="toolbar">
-    <button id="toggleEditBtn" onclick="toggleEditMode()">✏️ Edit Mode</button>
+    <button onclick="openAiBuilderModal()" class="ai-btn">✨ AI Builder</button>
+    <button onclick="openAiScanModal()" class="ai-btn">📷 AI Scan</button>
+    <button onclick="openAiKeyModal()">🔑 AI Key</button>
+    <button id="toggleEditBtn" onclick="toggleEditMode()">✏️ Edit</button>
     <button onclick="shareWhatsApp()" class="primary">💬 WhatsApp</button>
-    <button onclick="openSyncModal()">☁️ Cloud Sync</button>
+    <button onclick="openSyncModal()">☁️ Sync</button>
     <button onclick="exportSnapshot()">📤 Export</button>
     <button onclick="openImportModal()">📥 Import</button>
-    <button onclick="resetChecks()" class="btn-danger">🔄 Uncheck All</button>
+    <button onclick="resetChecks()" class="btn-danger">🔄 Uncheck</button>
+  </div>
+
+  <!-- Quick Voice / Text AI Append Bar -->
+  <div class="quick-add-card">
+    <div class="quick-add-row">
+      <input
+        type="text"
+        id="quickAddInput"
+        placeholder="🎤 口講或輸入追加物品（例：加兩包暖包、退燒貼同小朋友零食）"
+        onkeydown="if(event.key==='Enter') handleQuickAiAdd()"
+      />
+      <button id="quickAddBtn" class="ai-btn" onclick="handleQuickAiAdd()">✨ Add</button>
+    </div>
+    <div class="quick-add-hint">
+      <span>💡 撳 iPhone 鍵盤右下角 🎤 聽寫，AI 會自動分類加入</span>
+      <span id="quickAddStatus" class="ai-status-msg"></span>
+    </div>
   </div>
 
   <main id="checklistContainer"></main>
@@ -331,6 +406,9 @@
       <label>Item Name
         <input type="text" id="inputItemName" required placeholder="e.g. Passports" />
       </label>
+      <label>Bag / Suitcase Tag (Optional)
+        <input type="text" id="inputItemBag" placeholder="e.g. 紅色大喼 / Hand-carry" />
+      </label>
       <label>Category
         <select id="inputCategory"></select>
       </label>
@@ -339,6 +417,104 @@
         <button type="submit" class="primary">Save</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- AI Trip & Voice Builder Modal -->
+  <dialog id="aiBuilderModal">
+    <div class="dialog-header">
+      <h3 class="dialog-title">✨ AI 智能執喼初稿生成器</h3>
+    </div>
+    <div class="dialog-body">
+      <div class="note-box">
+        輸入行程資料，再喺最底文字框用 <strong>iPhone 鍵盤 🎤 聽寫</strong>講出你已經諗好要帶嘅嘢，AI 會幫你合併分類並補齊遺漏必備品。
+      </div>
+      <label>1. 目的地與日數 (Destination & Days)
+        <input type="text" id="aiDest" placeholder="例如：Seoul 首爾，7日6夜 (Dec 12–18)" />
+      </label>
+      <label>2. 天氣情況 (Weather)
+        <input type="text" id="aiWeather" placeholder="例如：-2°C 至 6°C，寒冷乾燥，室內有暖氣" />
+      </label>
+      <label>3. 同行成員 (Travelers)
+        <input type="text" id="aiTravelers" placeholder="例如：兩位大人、7歲男仔、1歲幼兒、兩位長輩" />
+      </label>
+      <label>4. 心水必帶 / 口講補充 (Voice Dictation Notes)
+        <textarea id="aiSpokenNotes" rows="4" placeholder="撳鍵盤 🎤 直接講：例如要帶幼兒 BLW 餐具同米餅、小朋友發熱內衣、暖包、相機腳架..."></textarea>
+      </label>
+      <label>套用方式 (Apply Mode)
+        <select id="aiApplyMode">
+          <option value="merge">合併至現有清單（保留原有項目，只新增未有嘅物品）</option>
+          <option value="replace">取代現有清單（建立全新行程清單）</option>
+        </select>
+      </label>
+      <div id="aiBuilderStatus" class="ai-status-msg" style="margin-top:4px;"></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" onclick="closeDialog('aiBuilderModal')">Cancel</button>
+      <button type="button" id="aiBuilderRunBtn" onclick="runAiTripBuilder()" class="ai-btn">✨ 生成並寫入清單</button>
+    </div>
+  </dialog>
+
+  <!-- AI Photo Scanner Modal (Luggage & Receipt) -->
+  <dialog id="aiScanModal">
+    <div class="dialog-header">
+      <h3 class="dialog-title">📷 AI 影相掃描助手</h3>
+    </div>
+    <div class="dialog-body">
+      <div class="tab-row">
+        <button type="button" id="tabLuggage" class="tab-btn active" onclick="switchScanTab('luggage')">🧳 行李分箱打剔</button>
+        <button type="button" id="tabReceipt" class="tab-btn" onclick="switchScanTab('receipt')">🧾 購物單據換算</button>
+      </div>
+
+      <div id="luggageOptions">
+        <label>分箱 / 行李名稱（選填，將自動標記落物品）
+          <input type="text" id="scanBagName" placeholder="例如：紅色大喼、銀色中喼、Hand-carry" />
+        </label>
+      </div>
+
+      <div id="receiptOptions" style="display:none;">
+        <label>目標換算貨幣
+          <input type="text" id="scanTargetCurrency" value="HKD" placeholder="HKD" />
+        </label>
+      </div>
+
+      <label>影相或從相簿揀選圖片
+        <input type="file" id="scanFileInput" accept="image/*" capture="environment" onchange="previewScanImage(event)" style="margin-top:6px; margin-bottom:10px;" />
+      </label>
+      <img id="scanPreviewImg" class="scan-preview" alt="Preview" />
+
+      <div id="aiScanStatus" class="ai-status-msg" style="margin-bottom:8px;"></div>
+      <div id="aiScanResult" class="ai-result-box" style="display:none;"></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" onclick="closeDialog('aiScanModal')">Close</button>
+      <button type="button" id="aiScanRunBtn" onclick="runAiPhotoScan()" class="ai-btn">🔍 開始 AI 分析</button>
+    </div>
+  </dialog>
+
+  <!-- Gemini API Key Settings Modal -->
+  <dialog id="aiKeyModal">
+    <div class="dialog-header">
+      <h3 class="dialog-title">🔑 Gemini AI 設定（僅存於本機）</h3>
+    </div>
+    <div class="dialog-body">
+      <p style="margin-bottom: 10px; font-size: 0.84rem; color: var(--text-muted);">
+        API Key 只會儲存在你呢部手機／瀏覽器嘅 <code>localStorage</code>，唔會上傳去 GitHub 或 Firebase，直接使用你 Google Cloud 帳單帳戶嘅每月 US$10 免費額度。
+      </p>
+      <label>Gemini API Key (from Google AI Studio)
+        <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." />
+      </label>
+      <label>Gemini Model ID
+        <input type="text" id="inputGeminiModel" placeholder="gemini-2.5-flash" />
+      </label>
+      <p style="font-size: 0.78rem; color: var(--text-muted);">
+        建議預設使用 <code>gemini-2.5-flash</code>（支援睇圖、廣東話及高速 JSON 輸出，極省額度）。
+      </p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" onclick="clearAiSettings()" class="btn-danger">清除 Key</button>
+      <button type="button" onclick="closeDialog('aiKeyModal')">Cancel</button>
+      <button type="button" onclick="saveAiSettings()" class="ai-btn">Save</button>
+    </div>
   </dialog>
 
   <!-- Cloud Sync Setup Modal -->
@@ -379,9 +555,11 @@
   <script>
     // ==========================================
     // ☁️ FIREBASE CLOUD SYNC CONFIGURATION
-    // Paste your Firebase Realtime Database URL here:
+    // 如果你原本有填 URL，記得貼返落呢度：
     // ==========================================
-    const FIREBASE_DB_URL = ""; 
+    const FIREBASE_DB_URL = "";
+
+    const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
 
     const DEFAULT_DATA = {
       categories: [
@@ -463,23 +641,36 @@
     let editingItemId = null;
     let firebaseDb = null;
     let checklistRef = null;
+    let currentScanTab = "luggage";
+    let pendingImageBase64 = null;
+    let lastReceiptText = "";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeData(data) {
+      if (!data || !Array.isArray(data.categories)) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      data.categories.forEach(cat => {
+        if (!Array.isArray(cat.items)) cat.items = [];
+        cat.items.forEach(item => {
+          delete item.qty;
+          delete item.packer;
+          if (item.packedBy === undefined) item.packedBy = item.packed ? "Sharon" : null;
+        });
+      });
+      return data;
+    }
 
     function loadData() {
       const saved = localStorage.getItem("family_packing_data");
       if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          parsed.categories.forEach(cat => {
-            cat.items.forEach(item => {
-              delete item.qty;
-              delete item.packer;
-              if (item.packedBy === undefined) {
-                item.packedBy = item.packed ? "Sharon" : null;
-              }
-            });
-          });
-          return parsed;
-        } catch(e) { console.error(e); }
+        try { return normalizeData(JSON.parse(saved)); } catch(e) { console.error(e); }
       }
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
@@ -502,20 +693,16 @@
         updateSyncBadge(false, "Local Only");
         return;
       }
-
       try {
-        if (!firebase.apps.length) {
-          firebase.initializeApp({ databaseURL: dbUrl });
-        }
+        if (!firebase.apps.length) firebase.initializeApp({ databaseURL: dbUrl });
         firebaseDb = firebase.database();
         checklistRef = firebaseDb.ref("checklist_state");
-
         updateSyncBadge(true, "Connecting...");
 
         checklistRef.on("value", snapshot => {
           const cloudData = snapshot.val();
           if (cloudData && cloudData.categories) {
-            appData = cloudData;
+            appData = normalizeData(cloudData);
             localStorage.setItem("family_packing_data", JSON.stringify(appData));
             render();
           } else if (!cloudData) {
@@ -533,25 +720,491 @@
     }
 
     function updateSyncBadge(isLive, label) {
-      const badge = document.getElementById("syncBadge");
-      const text = document.getElementById("syncStatusText");
-      badge.className = "sync-badge " + (isLive ? "online" : "offline");
-      text.textContent = label;
+      document.getElementById("syncBadge").className = "sync-badge " + (isLive ? "online" : "offline");
+      document.getElementById("syncStatusText").textContent = label;
     }
 
     function openSyncModal() {
-      const current = (FIREBASE_DB_URL || localStorage.getItem("family_packing_db_url") || "").trim();
-      document.getElementById("inputDbUrl").value = current;
+      document.getElementById("inputDbUrl").value = (FIREBASE_DB_URL || localStorage.getItem("family_packing_db_url") || "").trim();
       document.getElementById("syncModal").showModal();
     }
 
     function saveSyncSettings() {
-      const url = document.getElementById("inputDbUrl").value.trim();
-      localStorage.setItem("family_packing_db_url", url);
+      localStorage.setItem("family_packing_db_url", document.getElementById("inputDbUrl").value.trim());
       closeDialog("syncModal");
       initFirebaseSync();
     }
 
+    // ==========================================
+    // ✨ GEMINI AI CORE HELPER
+    // ==========================================
+    function getGeminiConfig() {
+      return {
+        apiKey: (localStorage.getItem("family_packing_gemini_key") || "").trim(),
+        model: (localStorage.getItem("family_packing_gemini_model") || DEFAULT_GEMINI_MODEL).trim()
+      };
+    }
+
+    function openAiKeyModal() {
+      const cfg = getGeminiConfig();
+      document.getElementById("inputGeminiKey").value = cfg.apiKey;
+      document.getElementById("inputGeminiModel").value = cfg.model;
+      document.getElementById("aiKeyModal").showModal();
+    }
+
+    function saveAiSettings() {
+      const key = document.getElementById("inputGeminiKey").value.trim();
+      const model = document.getElementById("inputGeminiModel").value.trim() || DEFAULT_GEMINI_MODEL;
+      localStorage.setItem("family_packing_gemini_key", key);
+      localStorage.setItem("family_packing_gemini_model", model);
+      closeDialog("aiKeyModal");
+      alert("AI 設定已儲存於本機！");
+    }
+
+    function clearAiSettings() {
+      localStorage.removeItem("family_packing_gemini_key");
+      document.getElementById("inputGeminiKey").value = "";
+      alert("已清除本機 API Key。");
+    }
+
+    async function callGeminiJSON(promptText, imageBase64 = null) {
+      const { apiKey, model } = getGeminiConfig();
+      if (!apiKey) {
+        openAiKeyModal();
+        throw new Error("請先輸入你嘅 Gemini API Key");
+      }
+
+      const parts = [{ text: promptText }];
+      if (imageBase64) {
+        parts.push({
+          inlineData: {
+            mimeType: "image/jpeg",
+            data: imageBase64
+          }
+        });
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.3
+          }
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `API Error (${res.status})`);
+      }
+
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      return JSON.parse(cleaned);
+    }
+
+    // ==========================================
+    // 1. QUICK VOICE / TEXT AI APPEND
+    // ==========================================
+    async function handleQuickAiAdd() {
+      const inputEl = document.getElementById("quickAddInput");
+      const btn = document.getElementById("quickAddBtn");
+      const statusEl = document.getElementById("quickAddStatus");
+      const userText = inputEl.value.trim();
+      if (!userText) return;
+
+      btn.disabled = true;
+      btn.textContent = "⏳...";
+      statusEl.textContent = "AI 分類中...";
+
+      try {
+        const existingCats = appData.categories.map(c => ({
+          id: c.id,
+          name: c.name,
+          existingItems: c.items.map(i => i.name)
+        }));
+
+        const prompt = `You are a family holiday packing assistant.
+The user wants to add these items (possibly dictated in Cantonese/Chinese/English):
+"${userText}"
+
+Existing checklist categories and items:
+${JSON.stringify(existingCats)}
+
+Instructions:
+1. Split the user's input into clear, concise individual packing items (keep Traditional Chinese or English matching the user's phrasing, concise and practical).
+2. Assign each item to the best matching existing categoryId. Only create a new category name (with emoji) if none fits.
+3. Skip items that are exact duplicates of existingItems in that category.
+
+Return strictly JSON:
+{
+  "additions": [
+    { "categoryId": "existing_id_or_new", "newCategoryName": "only if categoryId is new", "name": "Item Name" }
+  ]
+}`;
+
+        const result = await callGeminiJSON(prompt);
+        const additions = Array.isArray(result.additions) ? result.additions : [];
+        let addedCount = 0;
+
+        additions.forEach((add, idx) => {
+          if (!add.name) return;
+          let cat = appData.categories.find(c => c.id === add.categoryId);
+          if (!cat) {
+            const newId = "cat_" + Date.now() + "_" + idx;
+            cat = { id: newId, name: add.newCategoryName || "🎒 Other Items", items: [] };
+            appData.categories.push(cat);
+          }
+          const exists = cat.items.some(i => i.name.toLowerCase() === add.name.toLowerCase());
+          if (!exists) {
+            cat.items.push({
+              id: "ai_" + Date.now() + "_" + idx,
+              name: add.name,
+              packed: false,
+              packedBy: null
+            });
+            addedCount++;
+          }
+        });
+
+        if (addedCount > 0) {
+          saveData();
+          inputEl.value = "";
+          statusEl.textContent = `✅ 已自動分類加入 ${addedCount} 項`;
+        } else {
+          statusEl.textContent = "清單入面已經有呢啲物品啦";
+        }
+      } catch (err) {
+        statusEl.textContent = "❌ " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Add";
+      }
+    }
+
+    // ==========================================
+    // 2. AI TRIP & VOICE BUILDER
+    // ==========================================
+    function openAiBuilderModal() {
+      document.getElementById("aiBuilderStatus").textContent = "";
+      document.getElementById("aiBuilderModal").showModal();
+    }
+
+    async function runAiTripBuilder() {
+      const dest = document.getElementById("aiDest").value.trim();
+      const weather = document.getElementById("aiWeather").value.trim();
+      const travelers = document.getElementById("aiTravelers").value.trim();
+      const spoken = document.getElementById("aiSpokenNotes").value.trim();
+      const mode = document.getElementById("aiApplyMode").value;
+      const btn = document.getElementById("aiBuilderRunBtn");
+      const statusEl = document.getElementById("aiBuilderStatus");
+
+      if (!dest && !spoken) {
+        alert("請至少填寫目的地或口講補充內容。");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ AI 生成中...";
+      statusEl.textContent = "正在分析行程、天氣同你口講嘅物品...";
+
+      try {
+        const existingSummary = appData.categories.map(c => ({
+          id: c.id,
+          name: c.name,
+          items: c.items.map(i => i.name)
+        }));
+
+        const prompt = `You are a practical family travel packing assistant for a Hong Kong family.
+Trip Details:
+- Destination & Duration: ${dest || "Not specified"}
+- Weather: ${weather || "Not specified"}
+- Travelers: ${travelers || "Family"}
+- User's Must-Bring / Voice Dictated Notes: ${spoken || "None"}
+
+Current Checklist Categories (reuse these IDs where appropriate):
+${JSON.stringify(existingSummary)}
+
+Instructions:
+1. Include EVERY item mentioned in the user's voice/must-bring notes, placed in the right category.
+2. Add essential missing items tailored to the destination, weather, and travelers' ages (e.g., winter gear, toddler essentials, power adapters, meds).
+3. Keep item names concise and practical (can use clear English or Traditional Chinese as natural). Avoid duplicates.
+4. Mode is "${mode}". If mode is "merge", ONLY output NEW items to add (do not repeat items already in Current Checklist). If mode is "replace", output a complete fresh checklist.
+
+Return strictly JSON:
+{
+  "categories": [
+    {
+      "id": "existing_id_or_slug",
+      "name": "Emoji Category Name",
+      "items": ["Item 1", "Item 2"]
+    }
+  ]
+}`;
+
+        const result = await callGeminiJSON(prompt);
+        if (!result.categories || !Array.isArray(result.categories)) {
+          throw new Error("AI 回傳格式異常，請再試一次。");
+        }
+
+        if (mode === "replace") {
+          appData.categories = result.categories.map((cat, cIdx) => ({
+            id: cat.id || ("cat_" + Date.now() + "_" + cIdx),
+            name: cat.name,
+            items: (cat.items || []).map((name, iIdx) => ({
+              id: "ai_" + Date.now() + "_" + cIdx + "_" + iIdx,
+              name: typeof name === "string" ? name : name.name,
+              packed: false,
+              packedBy: null
+            }))
+          }));
+        } else {
+          let totalAdded = 0;
+          result.categories.forEach((cat, cIdx) => {
+            let targetCat = appData.categories.find(c => c.id === cat.id || c.name === cat.name);
+            if (!targetCat) {
+              targetCat = {
+                id: cat.id || ("cat_" + Date.now() + "_" + cIdx),
+                name: cat.name,
+                items: []
+              };
+              appData.categories.push(targetCat);
+            }
+            (cat.items || []).forEach((rawItem, iIdx) => {
+              const name = typeof rawItem === "string" ? rawItem : rawItem.name;
+              if (!name) return;
+              const dup = targetCat.items.some(i => i.name.toLowerCase() === name.toLowerCase());
+              if (!dup) {
+                targetCat.items.push({
+                  id: "ai_" + Date.now() + "_" + cIdx + "_" + iIdx,
+                  name,
+                  packed: false,
+                  packedBy: null
+                });
+                totalAdded++;
+              }
+            });
+          });
+          statusEl.textContent = `✅ 已成功合併 ${totalAdded} 項新物品！`;
+        }
+
+        saveData();
+        closeDialog("aiBuilderModal");
+      } catch (err) {
+        statusEl.textContent = "❌ " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ 生成並寫入清單";
+      }
+    }
+
+    // ==========================================
+    // 3. AI PHOTO SCANNER (LUGGAGE & RECEIPT)
+    // ==========================================
+    function openAiScanModal() {
+      document.getElementById("aiScanStatus").textContent = "";
+      document.getElementById("aiScanResult").style.display = "none";
+      document.getElementById("aiScanResult").innerHTML = "";
+      document.getElementById("aiScanModal").showModal();
+    }
+
+    function switchScanTab(tab) {
+      currentScanTab = tab;
+      document.getElementById("tabLuggage").classList.toggle("active", tab === "luggage");
+      document.getElementById("tabReceipt").classList.toggle("active", tab === "receipt");
+      document.getElementById("luggageOptions").style.display = tab === "luggage" ? "block" : "none";
+      document.getElementById("receiptOptions").style.display = tab === "receipt" ? "block" : "none";
+      document.getElementById("aiScanResult").style.display = "none";
+      document.getElementById("aiScanStatus").textContent = "";
+    }
+
+    function previewScanImage(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1024;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          pendingImageBase64 = dataUrl.split(",")[1];
+          const preview = document.getElementById("scanPreviewImg");
+          preview.src = dataUrl;
+          preview.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runAiPhotoScan() {
+      if (!pendingImageBase64) {
+        alert("請先影相或揀選一張相片。");
+        return;
+      }
+      const btn = document.getElementById("aiScanRunBtn");
+      const statusEl = document.getElementById("aiScanStatus");
+      const resultBox = document.getElementById("aiScanResult");
+
+      btn.disabled = true;
+      btn.textContent = "⏳ 分析中...";
+      statusEl.textContent = "Gemini 正在辨識相片內容...";
+      resultBox.style.display = "none";
+
+      try {
+        if (currentScanTab === "luggage") {
+          const checklistFlat = [];
+          appData.categories.forEach(c => {
+            c.items.forEach(i => checklistFlat.push({ catId: c.id, itemId: i.id, name: i.name, packed: i.packed }));
+          });
+
+          const prompt = `Inspect this photo of items being packed for travel.
+Compare what you see in the photo against this existing checklist:
+${JSON.stringify(checklistFlat)}
+
+Return strictly JSON:
+{
+  "matched": [
+    { "catId": "...", "itemId": "...", "name": "Matched checklist item name" }
+  ],
+  "unlisted": [
+    { "name": "Visible travel item NOT in checklist" }
+  ]
+}`;
+
+          const data = await callGeminiJSON(prompt, pendingImageBase64);
+          const matched = Array.isArray(data.matched) ? data.matched : [];
+          const unlisted = Array.isArray(data.unlisted) ? data.unlisted : [];
+          const bagName = document.getElementById("scanBagName").value.trim();
+
+          let html = `<h4>✅ 辨識到清單內物品（${matched.length} 項）</h4>`;
+          if (matched.length === 0) {
+            html += `<p style="color:var(--text-muted); margin-bottom:8px;">暫未搵到同現有清單吻合嘅項目。</p>`;
+          } else {
+            matched.forEach((m, idx) => {
+              html += `
+                <label class="scan-match-item">
+                  <input type="checkbox" class="scan-match-cb" data-cat="${escapeHtml(m.catId)}" data-item="${escapeHtml(m.itemId)}" checked />
+                  <span>${escapeHtml(m.name)}</span>
+                </label>`;
+            });
+            html += `<button type="button" class="primary" style="margin-top:8px; width:100%;" onclick="applyLuggageScan()">✅ 一鍵打剔${bagName ? `並標記「${escapeHtml(bagName)}」` : ""}</button>`;
+          }
+
+          if (unlisted.length > 0) {
+            html += `<h4 style="margin-top:12px;">🆕 相片內額外物品（${unlisted.length} 項）</h4>`;
+            html += `<p style="font-size:0.8rem; color:var(--text-muted);">${unlisted.map(u => escapeHtml(u.name)).join("、")}</p>`;
+          }
+
+          resultBox.innerHTML = html;
+          resultBox.style.display = "block";
+          statusEl.textContent = "分析完成！請確認後一鍵打剔。";
+        } else {
+          const targetCur = document.getElementById("scanTargetCurrency").value.trim() || "HKD";
+          const prompt = `Extract all details from this shopping receipt photo.
+Translate foreign item names into clear Traditional Chinese (with brief original name if helpful).
+Estimate conversion into ${targetCur} using typical exchange rates.
+
+Return strictly JSON:
+{
+  "store": "Store Name",
+  "date": "YYYY-MM-DD or unknown",
+  "currency": "KRW / JPY / etc",
+  "exchangeRateNote": "e.g. 1 HKD ≈ 180 KRW",
+  "items": [
+    { "name": "Item Name", "localPrice": 10000, "convertedPrice": 55.5 }
+  ],
+  "totalLocal": 10000,
+  "totalConverted": 55.5
+}`;
+
+          const data = await callGeminiJSON(prompt, pendingImageBase64);
+          const items = Array.isArray(data.items) ? data.items : [];
+
+          let rows = items.map(it => `
+            <tr>
+              <td>${escapeHtml(it.name)}</td>
+              <td>${escapeHtml(it.localPrice)} ${escapeHtml(data.currency || "")}</td>
+              <td>$${Number(it.convertedPrice || 0).toFixed(1)}</td>
+            </tr>`).join("");
+
+          lastReceiptText = `🧾 *${data.store || "Receipt"}* (${data.date || ""})\n` +
+            items.map(it => `• ${it.name}: ${it.localPrice} ${data.currency || ""} (≈ ${targetCur} ${Number(it.convertedPrice || 0).toFixed(1)})`).join("\n") +
+            `\n*總計：${data.totalLocal} ${data.currency || ""} ≈ ${targetCur} ${Number(data.totalConverted || 0).toFixed(1)}*`;
+
+          resultBox.innerHTML = `
+            <h4>🧾 ${escapeHtml(data.store || "單據明細")} (${escapeHtml(data.date || "")})</h4>
+            <p style="font-size:0.78rem; color:var(--text-muted);">參考匯率：${escapeHtml(data.exchangeRateNote || "")}</p>
+            <table class="receipt-table">
+              <thead><tr><th>貨品</th><th>原價</th><th>約 ${escapeHtml(targetCur)}</th></tr></thead>
+              <tbody>${rows}</tbody>
+              <tfoot>
+                <tr>
+                  <th>總計</th>
+                  <th>${escapeHtml(data.totalLocal)} ${escapeHtml(data.currency || "")}</th>
+                  <th>$${Number(data.totalConverted || 0).toFixed(1)}</th>
+                </tr>
+              </tfoot>
+            </table>
+            <button type="button" class="primary" style="margin-top:10px; width:100%;" onclick="copyReceiptSummary()">📋 複製單據明細</button>
+          `;
+          resultBox.style.display = "block";
+          statusEl.textContent = "單據辨識完成！";
+        }
+      } catch (err) {
+        statusEl.textContent = "❌ " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 開始 AI 分析";
+      }
+    }
+
+    function applyLuggageScan() {
+      const bagName = document.getElementById("scanBagName").value.trim();
+      const checkboxes = document.querySelectorAll(".scan-match-cb:checked");
+      let count = 0;
+
+      checkboxes.forEach(cb => {
+        const cat = appData.categories.find(c => c.id === cb.dataset.cat);
+        const item = cat?.items.find(i => i.id === cb.dataset.item);
+        if (item) {
+          item.packed = true;
+          item.packedBy = currentPacker;
+          if (bagName) item.bag = bagName;
+          count++;
+        }
+      });
+
+      if (count > 0) {
+        saveData();
+        closeDialog("aiScanModal");
+        alert(`已成功打剔 ${count} 項物品${bagName ? `並標記為「${bagName}」` : ""}！`);
+      }
+    }
+
+    function copyReceiptSummary() {
+      navigator.clipboard.writeText(lastReceiptText).then(() => {
+        alert("已複製單據明細，可直接貼去 WhatsApp！");
+      });
+    }
+
+    // ==========================================
+    // CORE CHECKLIST FUNCTIONS (ORIGINAL + BAG TAG)
+    // ==========================================
     function setPackingAs(name) {
       currentPacker = name;
       localStorage.setItem("family_packing_current_user", name);
@@ -568,14 +1221,13 @@
       isEditMode = !isEditMode;
       document.body.classList.toggle("editing", isEditMode);
       document.getElementById("toggleEditBtn").classList.toggle("active", isEditMode);
-      document.getElementById("toggleEditBtn").textContent = isEditMode ? "Done Editing" : "✏️ Edit Mode";
+      document.getElementById("toggleEditBtn").textContent = isEditMode ? "Done" : "✏️ Edit";
       render();
     }
 
     function toggleCheck(catId, itemId) {
       const cat = appData.categories.find(c => c.id === catId);
-      if (!cat) return;
-      const item = cat.items.find(i => i.id === itemId);
+      const item = cat?.items.find(i => i.id === itemId);
       if (!item) return;
 
       item.packed = !item.packed;
@@ -588,6 +1240,7 @@
         appData.categories.forEach(c => c.items.forEach(i => {
           i.packed = false;
           i.packedBy = null;
+          delete i.bag;
         }));
         saveData();
       }
@@ -601,33 +1254,38 @@
       let packedItems = 0;
 
       appData.categories.forEach(cat => {
+        const items = cat.items || [];
         const catCard = document.createElement("section");
         catCard.className = "category-card";
 
-        const catPacked = cat.items.filter(i => i.packed).length;
-        totalItems += cat.items.length;
+        const catPacked = items.filter(i => i.packed).length;
+        totalItems += items.length;
         packedItems += catPacked;
 
         let itemsHtml = "";
-        cat.items.forEach(item => {
+        items.forEach(item => {
           const packerClass = item.packedBy ? item.packedBy.toLowerCase() : "";
-          const packedByText = item.packed && item.packedBy
-            ? `<div class="item-meta"><span class="packed-by-tag ${packerClass}">${item.packedBy} packed it</span></div>`
+          const packerTag = item.packed && item.packedBy
+            ? `<span class="packed-by-tag ${escapeHtml(packerClass)}">${escapeHtml(item.packedBy)} packed it</span>`
             : "";
+          const bagTag = item.bag
+            ? `<span class="bag-tag">🧳 ${escapeHtml(item.bag)}</span>`
+            : "";
+          const metaHtml = (packerTag || bagTag) ? `<div class="item-meta">${packerTag}${bagTag}</div>` : "";
 
           itemsHtml += `
             <li class="item-row ${item.packed ? 'completed' : ''}">
               <label class="item-left">
-                <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="toggleCheck('${cat.id}', '${item.id}')" />
+                <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="toggleCheck('${escapeHtml(cat.id)}', '${escapeHtml(item.id)}')" />
                 <div class="item-details">
-                  <span class="item-name">${item.name}</span>
-                  ${packedByText}
+                  <span class="item-name">${escapeHtml(item.name)}</span>
+                  ${metaHtml}
                 </div>
               </label>
               <div class="item-actions">
                 <div class="edit-controls">
-                  <button class="btn-icon" onclick="openEditItemModal('${cat.id}', '${item.id}')">Edit</button>
-                  <button class="btn-icon btn-danger" onclick="deleteItem('${cat.id}', '${item.id}')">✕</button>
+                  <button class="btn-icon" onclick="openEditItemModal('${escapeHtml(cat.id)}', '${escapeHtml(item.id)}')">Edit</button>
+                  <button class="btn-icon btn-danger" onclick="deleteItem('${escapeHtml(cat.id)}', '${escapeHtml(item.id)}')">✕</button>
                 </div>
               </div>
             </li>
@@ -636,8 +1294,8 @@
 
         catCard.innerHTML = `
           <div class="category-header">
-            <h2 class="category-title">${cat.name} (${catPacked}/${cat.items.length})</h2>
-            ${isEditMode ? `<button class="btn-icon primary" onclick="openAddItemModal('${cat.id}')">+ Add</button>` : ''}
+            <h2 class="category-title">${escapeHtml(cat.name)} (${catPacked}/${items.length})</h2>
+            ${isEditMode ? `<button class="btn-icon primary" onclick="openAddItemModal('${escapeHtml(cat.id)}')">+ Add</button>` : ''}
           </div>
           <ul class="item-list">${itemsHtml}</ul>
         `;
@@ -647,7 +1305,6 @@
       const pct = totalItems > 0 ? Math.round((packedItems / totalItems) * 100) : 0;
       document.getElementById("progressBar").style.width = pct + "%";
       document.getElementById("statsText").textContent = `${packedItems} of ${totalItems} packed (${pct}%)`;
-
       updatePackerPills();
     }
 
@@ -655,31 +1312,32 @@
       let text = "🧳 *Family Packing Update*\n\n";
       let total = 0, packed = 0;
       appData.categories.forEach(cat => {
-        const catPacked = cat.items.filter(i => i.packed).length;
-        total += cat.items.length;
+        const items = cat.items || [];
+        const catPacked = items.filter(i => i.packed).length;
+        total += items.length;
         packed += catPacked;
-        text += `*${cat.name}* (${catPacked}/${cat.items.length})\n`;
-        cat.items.forEach(i => {
+        text += `*${cat.name}* (${catPacked}/${items.length})\n`;
+        items.forEach(i => {
           const status = i.packed ? "✅" : "⬜";
-          const packerTag = i.packed && i.packedBy ? ` (${i.packedBy} packed it)` : "";
-          text += `${status} ${i.name}${packerTag}\n`;
+          const packerTag = i.packed && i.packedBy ? ` (${i.packedBy})` : "";
+          const bagTag = i.bag ? ` [${i.bag}]` : "";
+          text += `${status} ${i.name}${packerTag}${bagTag}\n`;
         });
         text += "\n";
       });
-      text += `*Overall Progress:* ${packed}/${total} packed (${Math.round((packed/total)*100)}%)\n`;
-
-      const url = "https://wa.me/?text=" + encodeURIComponent(text);
-      window.open(url, "_blank");
+      const pct = total > 0 ? Math.round((packed / total) * 100) : 0;
+      text += `*Overall Progress:* ${packed}/${total} packed (${pct}%)\n`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
     }
 
     function exportSnapshot() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
-      const downloadAnchor = document.createElement("a");
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `family_packing_snapshot_${new Date().toISOString().slice(0,10)}.json`);
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", `family_packing_snapshot_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
     function openImportModal() {
@@ -688,15 +1346,14 @@
     }
 
     function confirmImport() {
-      const jsonStr = document.getElementById("importJson").value.trim();
       try {
-        const parsed = JSON.parse(jsonStr);
+        const parsed = JSON.parse(document.getElementById("importJson").value.trim());
         if (!parsed.categories || !Array.isArray(parsed.categories)) {
           alert("Invalid snapshot format: missing categories.");
           return;
         }
         if (confirm("Replace current checklist with this snapshot?")) {
-          appData = parsed;
+          appData = normalizeData(parsed);
           saveData();
           closeDialog("importModal");
         }
@@ -709,18 +1366,20 @@
       editingItemId = null;
       document.getElementById("itemModalTitle").textContent = "Add Item";
       document.getElementById("inputItemName").value = "";
+      document.getElementById("inputItemBag").value = "";
       populateCategorySelect(defaultCatId);
       document.getElementById("itemModal").showModal();
     }
 
     function openEditItemModal(catId, itemId) {
       const cat = appData.categories.find(c => c.id === catId);
-      const item = cat ? cat.items.find(i => i.id === itemId) : null;
+      const item = cat?.items.find(i => i.id === itemId);
       if (!item) return;
 
       editingItemId = { catId, itemId };
       document.getElementById("itemModalTitle").textContent = "Edit Item";
       document.getElementById("inputItemName").value = item.name;
+      document.getElementById("inputItemBag").value = item.bag || "";
       populateCategorySelect(catId);
       document.getElementById("itemModal").showModal();
     }
@@ -740,33 +1399,28 @@
     function saveItem(e) {
       e.preventDefault();
       const name = document.getElementById("inputItemName").value.trim();
+      const bag = document.getElementById("inputItemBag").value.trim();
       const targetCatId = document.getElementById("inputCategory").value;
-
       if (!name) return;
 
       if (editingItemId) {
         const oldCat = appData.categories.find(c => c.id === editingItemId.catId);
         const itemIdx = oldCat ? oldCat.items.findIndex(i => i.id === editingItemId.itemId) : -1;
         let existingItem = { id: editingItemId.itemId, packed: false, packedBy: null };
-        if (itemIdx > -1) {
-          existingItem = oldCat.items.splice(itemIdx, 1)[0];
-        }
+        if (itemIdx > -1) existingItem = oldCat.items.splice(itemIdx, 1)[0];
         existingItem.name = name;
+        if (bag) existingItem.bag = bag; else delete existingItem.bag;
 
         const targetCat = appData.categories.find(c => c.id === targetCatId);
         if (targetCat) targetCat.items.push(existingItem);
       } else {
         const targetCat = appData.categories.find(c => c.id === targetCatId);
         if (targetCat) {
-          targetCat.items.push({
-            id: "item_" + Date.now(),
-            name,
-            packed: false,
-            packedBy: null
-          });
+          const newItem = { id: "item_" + Date.now(), name, packed: false, packedBy: null };
+          if (bag) newItem.bag = bag;
+          targetCat.items.push(newItem);
         }
       }
-
       saveData();
       closeDialog("itemModal");
     }
