@@ -492,17 +492,23 @@
     </div>
   </dialog>
 
-  <!-- Gemini API Key Settings Modal -->
+  <!-- Gemini API Key / Cloud Run Proxy Settings Modal -->
   <dialog id="aiKeyModal">
     <div class="dialog-header">
-      <h3 class="dialog-title">🔑 Gemini AI 設定（僅存於本機）</h3>
+      <h3 class="dialog-title">🔑 AI 設定（支援免 VPN Proxy）</h3>
     </div>
     <div class="dialog-body">
       <p style="margin-bottom: 10px; font-size: 0.84rem; color: var(--text-muted);">
-        API Key 只會儲存在你呢部手機／瀏覽器嘅 <code>localStorage</code>，唔會上傳去 GitHub 或 Firebase，直接使用你 Google Cloud 帳單帳戶嘅每月 US$10 免費額度。
+        使用 <strong>Cloud Run Proxy URL</strong> 可喺香港<strong>免 VPN</strong> 直接用 AI 功能，API Key 安全儲存喺 Cloud Run 伺服器，只會將 Proxy URL 同選填密碼存於本機 <code>localStorage</code>。
       </p>
-      <label>Gemini API Key (from Google AI Studio)
-        <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." />
+      <label>Cloud Run Proxy URL（香港免 VPN 推薦）
+        <input type="text" id="inputAiProxyUrl" placeholder="https://family-packing-gemini-proxy-xxxxx-uc.a.run.app" />
+      </label>
+      <label>Family Passcode（對應 Cloud Run 設定，選填）
+        <input type="password" id="inputAiPasscode" placeholder="你喺 Cloud Run 設嘅家庭密碼" />
+      </label>
+      <label>Gemini API Key（唔用 Proxy 時先需要，香港要開 VPN）
+        <input type="password" id="inputGeminiKey" placeholder="AIzaSy...（用 Proxy 時可留空）" />
       </label>
       <label>Gemini Model ID
         <input type="text" id="inputGeminiModel" placeholder="gemini-3.5-flash-lite" />
@@ -512,7 +518,7 @@
       </p>
     </div>
     <div class="dialog-actions">
-      <button type="button" onclick="clearAiSettings()" class="btn-danger">清除 Key</button>
+      <button type="button" onclick="clearAiSettings()" class="btn-danger">清除設定</button>
       <button type="button" onclick="closeDialog('aiKeyModal')">Cancel</button>
       <button type="button" onclick="saveAiSettings()" class="ai-btn">Save</button>
     </div>
@@ -558,6 +564,7 @@
     // ☁️ FIREBASE CLOUD SYNC CONFIGURATION
     // ==========================================
     const FIREBASE_DB_URL = "https://family-holiday-packing-default-rtdb.asia-southeast1.firebasedatabase.app/";
+    const DEFAULT_AI_PROXY_URL = "";
 
     const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
@@ -818,21 +825,34 @@
         localStorage.removeItem("family_packing_gemini_model");
       }
       return {
+        proxyUrl: (localStorage.getItem("family_packing_ai_proxy_url") || DEFAULT_AI_PROXY_URL || "").trim().replace(/\/+$/, ""),
+        passcode: (localStorage.getItem("family_packing_ai_passcode") || "").trim(),
         apiKey: (localStorage.getItem("family_packing_gemini_key") || "").trim(),
         model: (savedModel && savedModel !== "gemini-2.5-flash") ? savedModel : DEFAULT_GEMINI_MODEL
       };
     }
 
+    function hasAiConfigured() {
+      const cfg = getGeminiConfig();
+      return Boolean(cfg.proxyUrl || cfg.apiKey);
+    }
+
     function openAiKeyModal() {
       const cfg = getGeminiConfig();
+      document.getElementById("inputAiProxyUrl").value = cfg.proxyUrl;
+      document.getElementById("inputAiPasscode").value = cfg.passcode;
       document.getElementById("inputGeminiKey").value = cfg.apiKey;
       document.getElementById("inputGeminiModel").value = cfg.model;
       document.getElementById("aiKeyModal").showModal();
     }
 
     function saveAiSettings() {
+      const proxyUrl = document.getElementById("inputAiProxyUrl").value.trim().replace(/\/+$/, "");
+      const passcode = document.getElementById("inputAiPasscode").value.trim();
       const key = document.getElementById("inputGeminiKey").value.trim();
       const model = document.getElementById("inputGeminiModel").value.trim() || DEFAULT_GEMINI_MODEL;
+      localStorage.setItem("family_packing_ai_proxy_url", proxyUrl);
+      localStorage.setItem("family_packing_ai_passcode", passcode);
       localStorage.setItem("family_packing_gemini_key", key);
       localStorage.setItem("family_packing_gemini_model", model);
       closeDialog("aiKeyModal");
@@ -840,16 +860,20 @@
     }
 
     function clearAiSettings() {
+      localStorage.removeItem("family_packing_ai_proxy_url");
+      localStorage.removeItem("family_packing_ai_passcode");
       localStorage.removeItem("family_packing_gemini_key");
+      document.getElementById("inputAiProxyUrl").value = DEFAULT_AI_PROXY_URL;
+      document.getElementById("inputAiPasscode").value = "";
       document.getElementById("inputGeminiKey").value = "";
-      alert("已清除本機 API Key。");
+      alert("已清除本機 AI 設定。");
     }
 
     async function callGeminiJSON(promptText, imageBase64 = null) {
-      const { apiKey, model } = getGeminiConfig();
-      if (!apiKey) {
+      const { proxyUrl, passcode, apiKey, model } = getGeminiConfig();
+      if (!proxyUrl && !apiKey) {
         openAiKeyModal();
-        throw new Error("請先輸入你嘅 Gemini API Key");
+        throw new Error("請先輸入 Cloud Run Proxy URL（免 VPN）或 Gemini API Key");
       }
 
       const parts = [{ text: promptText }];
@@ -862,17 +886,34 @@
         });
       }
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            responseMimeType: "application/json"
-          }
-        })
-      });
+      let res;
+      if (proxyUrl) {
+        const headers = { "Content-Type": "application/json" };
+        if (passcode) headers["X-Family-Passcode"] = passcode;
+        res = await fetch(proxyUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            model,
+            contents: [{ parts }],
+            generationConfig: {
+              responseMimeType: "application/json"
+            }
+          })
+        });
+      } else {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              responseMimeType: "application/json"
+            }
+          })
+        });
+      }
 
       const data = await res.json();
       if (!res.ok) {
@@ -1485,7 +1526,7 @@ Return strictly JSON:
       if (!name) return;
 
       const hasChinese = /[\u4e00-\u9fff]/.test(name) || /[\u4e00-\u9fff]/.test(bag);
-      if (hasChinese && getGeminiConfig().apiKey) {
+      if (hasChinese && hasAiConfigured()) {
         const submitBtn = document.getElementById("itemSaveBtn");
         submitBtn.disabled = true;
         submitBtn.textContent = "Saving...";
